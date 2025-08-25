@@ -1,0 +1,65 @@
+Makefile
+
+makefile consist of a set of rules
+
+a rule looks like:
+
+targets : prerequisites
+	command 
+	command
+
+target
+file to be generated, an executable or object file.
+
+Dependencies
+Files that target depends on, ex:source files 
+
+commands
+instructions to generate the target from the dependencies.
+
+Different assignment operators in Makefile:
+
+= 
+Recursive assignment - evaluated when the variable is used not when its defined
+ex: 
+FOO = bar
+all:
+	echo $(FOO) -> prints "bar"
+
+:= 
+Simple/immediate assignment - evaluated immediately, when the variable is defined.
+used to lock in a computed value
+
+?= 
+conditional assignment - assigns a value only if the variable is not already defined 
+
++= 
+appends to an existing variable 
+
+Different automatic variables in Makefile:
+
+$@
+the name of the target of the rule
+eg: hello : hello.o 
+		$(CC) -o $@ $^
+	if make hello runs, then $@ = hello
+
+$< 
+The first dependency/prerequisites
+eg: %.o : %.c 
+		$(CC) -C $< -o $@ 
+	if compiling main.c then:
+	$< = main.c 
+	$@ = main.o
+
+$^
+All prerequisites, space-separated, with duplicates removed
+
+$?
+All prerequisites that are newer than the target (changed since last build)
+
+$* 
+The stem matched by a pattern rule(%)
+Ex: %.o : %.c 
+	$(CC) -C $*.c -o $*.o 
+	if the target is main.o, then $* = main
